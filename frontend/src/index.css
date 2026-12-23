@@ -236,29 +236,31 @@
   font-family: var(--f-mono);
 }
 
-/* Crisp Architectural Form Inputs */
-.studio-input {
-  @apply w-full border px-3.5 py-2.5 text-sm outline-none transition-all duration-200 disabled:opacity-50;
-  background: var(--surface);
-  color: var(--fg);
-  border-color: var(--line);
-  border-radius: 6px;
-}
+@layer components {
+  /* Crisp Architectural Form Inputs — kept in @layer components so utility pl-10/pr-10/px-2 always override */
+  .studio-input {
+    @apply w-full border px-3.5 py-2.5 text-sm outline-none transition-all duration-200 disabled:opacity-50;
+    background: var(--surface);
+    color: var(--fg);
+    border-color: var(--line);
+    border-radius: 6px;
+  }
 
-.studio-input::placeholder {
-  color: var(--fg-3);
-  opacity: 0.75;
-}
+  .studio-input::placeholder {
+    color: var(--fg-3);
+    opacity: 0.75;
+  }
 
-.studio-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
-}
+  .studio-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
 
-.studio-label {
-  @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.16em];
-  font-family: var(--f-mono);
-  color: var(--fg-2);
+  .studio-label {
+    @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.16em];
+    font-family: var(--f-mono);
+    color: var(--fg-2);
+  }
 }
 
 /* Refined Scrollbar */

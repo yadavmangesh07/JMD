@@ -96,9 +96,9 @@ export default function LoginPage() {
               Turnkey Billing Platform
             </div>
             <h1 className="font-display text-6xl font-black uppercase leading-[0.9] tracking-tight text-[var(--fg)] xl:text-7xl">
-              We build{" "}
-              <span className="sign-cabinet mt-2">
-                {"BILLING".split("").map((ch, idx) => (
+              <span className="block">Studio</span>
+              <span className="sign-cabinet mt-2 whitespace-nowrap">
+                {"CONTROL".split("").map((ch, idx) => (
                   <span key={idx} className="sign-letter" style={{ "--k": idx } as React.CSSProperties}>
                     {ch}
                   </span>
@@ -106,7 +106,7 @@ export default function LoginPage() {
               </span>
             </h1>
             <p className="max-w-md text-sm leading-relaxed text-[var(--fg-2)]">
-              Seamless pipeline from Estimate to Delivery Challan, GST Tax Invoice, Credit Note, and Work Completion Certificate — matched to JMD Décor&apos;s design language.
+              One precision workspace for estimates, dispatches, GST invoicing, credit notes, and project handovers.
             </p>
             <div className="font-mono-tech grid grid-cols-3 gap-3 pt-2 text-[10px] uppercase tracking-[0.12em]">
               {[

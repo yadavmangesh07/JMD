@@ -68,7 +68,7 @@ export default function ClientProfilePage() {
       {/* Info + KPIs */}
       <div className="grid gap-4 lg:grid-cols-12">
         <SpotlightCard className="p-5 lg:col-span-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Contact &amp; Billing</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">Contact &amp; Billing</p>
           <div className="mt-4 space-y-2.5 text-sm text-stone">
             <p className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-muted" /> {client.email || "—"}
@@ -90,12 +90,12 @@ export default function ClientProfilePage() {
           </SpotlightCard>
           <SpotlightCard className="p-5">
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">Net After Credits</span>
-            <div className="mt-3 font-mono text-2xl font-semibold text-gold-gradient tabular">{formatINR(stats.netBilled, true)}</div>
+            <div className="mt-3 font-mono text-2xl font-semibold text-[var(--accent)]-gradient tabular">{formatINR(stats.netBilled, true)}</div>
             <p className="mt-1 text-xs text-muted">{formatINR(stats.totalCredits, true)} credits</p>
           </SpotlightCard>
           <SpotlightCard className="p-5">
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">Pending Dues</span>
-            <div className="mt-3 font-mono text-2xl font-semibold text-rose-300 tabular">{formatINR(stats.pendingAmount, true)}</div>
+            <div className="mt-3 font-mono text-2xl font-semibold text-rose-600 dark:text-rose-300 tabular">{formatINR(stats.pendingAmount, true)}</div>
             <p className="mt-1 text-xs text-muted">Unpaid / Partial</p>
           </SpotlightCard>
         </div>
@@ -110,8 +110,8 @@ export default function ClientProfilePage() {
             className={cn(
               "rounded-xl border px-3.5 py-2 text-xs font-medium transition",
               tab === t.key
-                ? "border-gold/40 bg-gold/15 text-gold-soft"
-                : "border-white/[0.08] bg-white/[0.03] text-stone hover:text-ivory"
+                ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]"
+                : "border-[var(--line)] bg-[var(--bg)]/80 text-stone hover:text-ivory"
             )}
           >
             {t.label} <span className="ml-1 font-mono opacity-75">{t.count}</span>
@@ -123,17 +123,17 @@ export default function ClientProfilePage() {
         {tab === "invoices" && (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-6 py-3">Invoice No</th>
                 <th className="px-6 py-3">Date</th>
                 <th className="px-6 py-3">Status</th>
                 <th className="px-6 py-3 text-right">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {data.invoices.map((i) => (
-                <tr key={i.id} onClick={() => navigate(`/invoices/${i.id}/edit`)} className="cursor-pointer hover:bg-white/[0.03]">
-                  <td className="px-6 py-3 font-mono text-xs text-gold-soft">{i.invoiceNo}</td>
+                <tr key={i.id} onClick={() => navigate(`/invoices/${i.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                  <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{i.invoiceNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(i.issuedAt)}</td>
                   <td className="px-6 py-3"><StatusBadge status={i.status} /></td>
                   <td className="px-6 py-3 text-right font-mono tabular">{formatINR(i.total)}</td>
@@ -149,17 +149,17 @@ export default function ClientProfilePage() {
         {tab === "estimates" && (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-6 py-3">Estimate No</th>
                 <th className="px-6 py-3">Date</th>
                 <th className="px-6 py-3">Status</th>
                 <th className="px-6 py-3 text-right">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {data.estimates.map((e) => (
-                <tr key={e.id} onClick={() => navigate(`/estimates/${e.id}/edit`)} className="cursor-pointer hover:bg-white/[0.03]">
-                  <td className="px-6 py-3 font-mono text-xs text-gold-soft">{e.estimateNo}</td>
+                <tr key={e.id} onClick={() => navigate(`/estimates/${e.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                  <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{e.estimateNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(e.estimateDate)}</td>
                   <td className="px-6 py-3"><StatusBadge status={e.status} /></td>
                   <td className="px-6 py-3 text-right font-mono tabular">{formatINR(e.total)}</td>
@@ -175,17 +175,17 @@ export default function ClientProfilePage() {
         {tab === "challans" && (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-6 py-3">Challan No</th>
                 <th className="px-6 py-3">Date</th>
                 <th className="px-6 py-3">Order No</th>
                 <th className="px-6 py-3">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {data.challans.map((c) => (
-                <tr key={c.id} onClick={() => navigate(`/challans/${c.id}/edit`)} className="cursor-pointer hover:bg-white/[0.03]">
-                  <td className="px-6 py-3 font-mono text-xs text-gold-soft">{c.challanNo}</td>
+                <tr key={c.id} onClick={() => navigate(`/challans/${c.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                  <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{c.challanNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(c.challanDate)}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{c.orderNo || "—"}</td>
                   <td className="px-6 py-3"><StatusBadge status={c.status} /></td>
@@ -201,17 +201,17 @@ export default function ClientProfilePage() {
         {tab === "creditNotes" && (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-6 py-3">Credit Note No</th>
                 <th className="px-6 py-3">Bill Ref</th>
                 <th className="px-6 py-3">Date</th>
                 <th className="px-6 py-3 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {data.creditNotes.map((cn) => (
-                <tr key={cn.id} onClick={() => navigate(`/credit-notes/${cn.id}/edit`)} className="cursor-pointer hover:bg-white/[0.03]">
-                  <td className="px-6 py-3 font-mono text-xs text-gold-soft">{cn.creditNoteNo}</td>
+                <tr key={cn.id} onClick={() => navigate(`/credit-notes/${cn.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                  <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{cn.creditNoteNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{cn.billReferenceNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(cn.creditNoteDate)}</td>
                   <td className="px-6 py-3 text-right font-mono tabular">{formatINR(cn.totalAmount)}</td>
@@ -227,17 +227,17 @@ export default function ClientProfilePage() {
         {tab === "certificates" && (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-6 py-3">Ref No</th>
                 <th className="px-6 py-3">PO No</th>
                 <th className="px-6 py-3">Date</th>
                 <th className="px-6 py-3">Location</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {data.certificates.map((w) => (
-                <tr key={w.id} onClick={() => navigate(`/wcc/${w.id}/edit`)} className="cursor-pointer hover:bg-white/[0.03]">
-                  <td className="px-6 py-3 font-mono text-xs text-gold-soft">{w.refNo}</td>
+                <tr key={w.id} onClick={() => navigate(`/wcc/${w.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                  <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{w.refNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{w.poNo || "—"}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(w.certificateDate)}</td>
                   <td className="px-6 py-3 text-xs text-stone">{w.projectLocation || "—"}</td>

@@ -166,7 +166,7 @@ export default function EstimateFormPage() {
 
       <DocumentLineageBar currentType="ESTIMATE" currentNo={form.estimateNo} convertedTo={form.convertedTo} />
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="grid gap-4 md:grid-cols-4">
           <div>
             <label className="studio-label">Estimate No</label>
@@ -210,9 +210,9 @@ export default function EstimateFormPage() {
       </div>
 
       {/* Client Snapshot */}
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-base font-semibold text-ivory">Client Snapshot</h3>
+          <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-ivory">Client Snapshot</h3>
           {form.clientId && (
             <Button type="button" variant="ghost" size="sm" onClick={() => applyClient(form.clientId)}>
               <RefreshCw className="h-3.5 w-3.5" /> Refresh from Client
@@ -288,7 +288,7 @@ export default function EstimateFormPage() {
       <LineItemsEditor items={form.items} onChange={(items) => setForm({ ...form, items })} />
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="glass-panel rounded-2xl p-6 lg:col-span-7">
+        <div className="glass-panel rounded-none p-6 lg:col-span-7">
           <label className="studio-label">Terms &amp; Notes</label>
           <textarea
             rows={5}

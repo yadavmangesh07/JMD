@@ -121,9 +121,9 @@ export default function WccFormPage() {
 
       <DocumentLineageBar currentType="WCC" currentNo={form.refNo} sourceRef={form.sourceRef} />
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-display text-base font-semibold text-ivory">Certificate Details</h3>
+          <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-ivory">Certificate Details</h3>
           {form.clientId && (
             <Button type="button" variant="ghost" size="sm" onClick={() => applyClient(form.clientId!)}>
               <RefreshCw className="h-3.5 w-3.5" /> Refresh from Client
@@ -172,9 +172,9 @@ export default function WccFormPage() {
       </div>
 
       {/* Activities */}
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-display text-base font-semibold text-ivory">Completed Activities</h3>
+          <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-ivory">Completed Activities</h3>
           <Button
             type="button"
             variant="outline"
@@ -222,7 +222,7 @@ export default function WccFormPage() {
                 type="button"
                 disabled={form.items.length <= 1}
                 onClick={() => setForm({ ...form, items: form.items.filter((_, i) => i !== idx) })}
-                className="col-span-1 flex items-center justify-center rounded-xl border border-white/10 text-muted hover:text-rose-300 disabled:opacity-30"
+                className="col-span-1 flex items-center justify-center rounded-xl border border-[var(--line)] text-muted hover:text-rose-600 dark:hover:text-rose-300 disabled:opacity-30"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -231,7 +231,7 @@ export default function WccFormPage() {
         </div>
       </div>
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <label className="studio-label">Remarks</label>
         <textarea rows={2} className="studio-input" value={form.remarks || ""} onChange={(e) => setForm({ ...form, remarks: e.target.value })} />
       </div>

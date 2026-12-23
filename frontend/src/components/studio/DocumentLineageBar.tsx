@@ -4,18 +4,12 @@ import type { DocType, DocumentRef } from "@/types";
 
 function routeFor(ref: DocumentRef): string {
   switch (ref.type) {
-    case "ESTIMATE":
-      return `/estimates/${ref.id}/edit`;
-    case "CHALLAN":
-      return `/challans/${ref.id}/edit`;
-    case "INVOICE":
-      return `/invoices/${ref.id}/edit`;
-    case "CREDIT_NOTE":
-      return `/credit-notes/${ref.id}/edit`;
-    case "WCC":
-      return `/wcc/${ref.id}/edit`;
-    default:
-      return "/dashboard";
+    case "ESTIMATE": return `/estimates/${ref.id}/edit`;
+    case "CHALLAN": return `/challans/${ref.id}/edit`;
+    case "INVOICE": return `/invoices/${ref.id}/edit`;
+    case "CREDIT_NOTE": return `/credit-notes/${ref.id}/edit`;
+    case "WCC": return `/wcc/${ref.id}/edit`;
+    default: return "/dashboard";
   }
 }
 
@@ -33,39 +27,39 @@ export function DocumentLineageBar({
   if (!sourceRef && (!convertedTo || convertedTo.length === 0)) return null;
 
   return (
-    <div className="glass-panel mb-6 flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 text-xs">
-      <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.15em] text-gold">
+    <div className="glass-panel brk mb-6 flex flex-wrap items-center gap-3 px-4 py-3 text-xs">
+      <span className="font-mono-tech inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.15em] text-[var(--accent)]">
         <GitBranch className="h-3.5 w-3.5" /> Lineage
       </span>
-      <span className="h-4 w-px bg-white/10" />
+      <span className="h-4 w-px bg-[var(--line)]" />
 
       {sourceRef && (
         <>
           <Link
             to={routeFor(sourceRef)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-stone transition hover:border-gold/40 hover:text-ivory"
+            className="font-mono-tech inline-flex items-center gap-1.5 border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-[11px] text-[var(--fg-2)] transition hover:border-[var(--accent)] hover:text-[var(--fg)]"
           >
-            <span className="text-[9px] uppercase text-muted">{sourceRef.type}</span>
+            <span className="text-[9px] uppercase opacity-70">{sourceRef.type}</span>
             {sourceRef.docNo}
           </Link>
-          <ArrowRight className="h-3.5 w-3.5 text-gold/70" />
+          <ArrowRight className="h-3.5 w-3.5 text-[var(--accent)]" />
         </>
       )}
 
-      <span className="inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-gold/10 px-2.5 py-1 font-mono text-[11px] font-medium text-gold-soft">
+      <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[var(--accent)] bg-[var(--accent)]/10 px-2.5 py-1 text-[11px] font-medium text-[var(--accent)]">
         <span className="text-[9px] uppercase opacity-75">{currentType.replace("_", " ")}</span>
         {currentNo || "Current"}
       </span>
 
       {convertedTo.length > 0 && (
         <>
-          <ArrowRight className="h-3.5 w-3.5 text-gold/70" />
+          <ArrowRight className="h-3.5 w-3.5 text-[var(--accent)]" />
           <div className="flex flex-wrap items-center gap-2">
             {convertedTo.map((c) => (
               <Link
                 key={`${c.type}-${c.id}`}
                 to={routeFor(c)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300 transition hover:bg-emerald-400/20"
+                className="font-mono-tech inline-flex items-center gap-1.5 border border-emerald-600/35 bg-emerald-500/12 px-2.5 py-1 text-[11px] text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
               >
                 <span className="text-[9px] uppercase opacity-75">{c.type.replace("_", " ")}</span>
                 {c.docNo}

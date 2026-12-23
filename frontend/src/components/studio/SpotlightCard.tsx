@@ -22,7 +22,10 @@ export function SpotlightCard({ children, className, onMouseMove, ...rest }: Spo
     <div
       ref={ref}
       onMouseMove={handleMove}
-      className={cn("glass-panel spotlight-card rounded-2xl transition-colors duration-300 hover:border-white/[0.13]", className)}
+      className={cn(
+        "glass-panel spotlight-card transition-colors duration-300 hover:border-[var(--accent)]/45",
+        className
+      )}
       {...rest}
     >
       <div className="relative z-10 h-full">{children}</div>

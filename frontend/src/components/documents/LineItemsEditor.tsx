@@ -31,7 +31,7 @@ export function LineItemsEditor({
   };
 
   return (
-    <div className="glass-panel rounded-2xl p-5 sm:p-6">
+    <div className="glass-panel p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h3 className="font-display text-base font-semibold text-ivory">Line Items</h3>
@@ -52,7 +52,7 @@ export function LineItemsEditor({
           return (
             <div
               key={idx}
-              className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition hover:border-white/[0.12]"
+              className="border border-[var(--line)] bg-[var(--bg)]/50 p-3.5 transition hover:border-[var(--line-strong)]"
             >
               <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
                 <div className={mode === "challan" ? "md:col-span-5" : "md:col-span-4"}>
@@ -143,14 +143,14 @@ export function LineItemsEditor({
                     type="button"
                     disabled={items.length <= 1}
                     onClick={() => removeRow(idx)}
-                    className="rounded-xl border border-white/10 p-2.5 text-muted transition hover:border-rose-400/35 hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-30"
+                    className="border border-[var(--line)] p-2.5 text-[var(--fg-3)] transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-300 disabled:opacity-30"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
               {mode === "financial" && (
-                <div className="mt-2.5 flex items-center justify-end gap-4 border-t border-white/[0.05] pt-2 text-xs text-stone">
+                <div className="mt-2.5 flex items-center justify-end gap-4 border-t border-[var(--line)] pt-2 text-xs text-[var(--fg-2)]">
                   <span>
                     Taxable: <strong className="font-mono text-ivory tabular">{formatINR(lineTotal)}</strong>
                   </span>

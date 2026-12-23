@@ -109,16 +109,16 @@ export default function PurchasesPage() {
           </SpotlightCard>
           <SpotlightCard className="p-5">
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">This Month Payable</span>
-            <div className="mt-3 font-mono text-2xl font-semibold text-rose-300 tabular">{formatINR(stats.monthly.totalUnpaid, true)}</div>
+            <div className="mt-3 font-mono text-2xl font-semibold text-rose-600 dark:text-rose-300 tabular">{formatINR(stats.monthly.totalUnpaid, true)}</div>
           </SpotlightCard>
           <SpotlightCard className="p-5">
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">FY {stats.yearly.financialYear} Total</span>
-            <div className="mt-3 font-mono text-2xl font-semibold text-gold-gradient tabular">{formatINR(stats.yearly.totalExpense, true)}</div>
+            <div className="mt-3 font-mono text-2xl font-semibold text-[var(--accent)]-gradient tabular">{formatINR(stats.yearly.totalExpense, true)}</div>
             <p className="mt-1 text-xs text-muted">Paid {formatINR(stats.yearly.totalPaid, true)}</p>
           </SpotlightCard>
           <SpotlightCard className="p-5">
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone">FY Payable</span>
-            <div className="mt-3 font-mono text-2xl font-semibold text-amber-300 tabular">{formatINR(stats.yearly.totalUnpaid, true)}</div>
+            <div className="mt-3 font-mono text-2xl font-semibold text-amber-700 dark:text-amber-300 tabular">{formatINR(stats.yearly.totalUnpaid, true)}</div>
           </SpotlightCard>
         </div>
       )}
@@ -136,7 +136,7 @@ export default function PurchasesPage() {
         <SpotlightCard className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-5 py-3.5">Date</th>
                 <th className="px-5 py-3.5">Vendor</th>
                 <th className="px-5 py-3.5">Bill No</th>
@@ -146,19 +146,19 @@ export default function PurchasesPage() {
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {rows.map((p) => (
-                <tr key={p.id} className="hover:bg-white/[0.03]">
+                <tr key={p.id} className="hover:bg-[var(--bg)]/80">
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{formatDate(p.invoiceDate)}</td>
                   <td className="px-5 py-3.5 font-medium text-ivory">{p.storeName}</td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-gold-soft">{p.invoiceNo || "—"}</td>
+                  <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{p.invoiceNo || "—"}</td>
                   <td className="px-5 py-3.5"><StatusBadge status={p.status} /></td>
                   <td className="px-5 py-3.5 text-right font-mono tabular">{formatINR(p.totalAmount)}</td>
-                  <td className="px-5 py-3.5 text-right font-mono text-emerald-300 tabular">{formatINR(p.amountPaid)}</td>
+                  <td className="px-5 py-3.5 text-right font-mono text-emerald-700 dark:text-emerald-300 tabular">{formatINR(p.amountPaid)}</td>
                   <td className="px-5 py-3.5">
                     <div className="flex items-center justify-end gap-1.5">
-                      <button onClick={() => setEditing(p)} className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-ivory"><Pencil className="h-4 w-4" /></button>
-                      <button onClick={() => setDeleteTarget(p)} className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
+                      <button onClick={() => setEditing(p)} className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-ivory"><Pencil className="h-4 w-4" /></button>
+                      <button onClick={() => setDeleteTarget(p)} className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
                     </div>
                   </td>
                 </tr>

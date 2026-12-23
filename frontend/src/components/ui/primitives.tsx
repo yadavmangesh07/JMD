@@ -19,25 +19,26 @@ export function Button({
   ...props
 }: ButtonProps) {
   const styles = {
-    gold: "bg-gold-gradient text-void font-semibold shadow-gold hover:brightness-110 active:scale-[0.98]",
-    outline: "border border-white/15 bg-white/[0.03] text-ivory hover:border-gold/45 hover:bg-gold/[0.07]",
-    subtle: "bg-white/[0.06] text-ivory hover:bg-white/[0.11]",
-    ghost: "text-stone hover:text-ivory hover:bg-white/[0.06]",
-    danger: "border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20",
+    gold: "btn-chamfer bg-[var(--accent-solid)] text-white font-semibold hover:bg-[var(--accent-deep)]",
+    outline:
+      "border border-[var(--line-strong)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)]",
+    subtle: "bg-[var(--bg-2)] text-[var(--fg)] hover:border-[var(--line-strong)] border border-[var(--line)]",
+    ghost: "text-[var(--fg-2)] hover:text-[var(--fg)] hover:bg-[var(--bg-2)]",
+    danger: "border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-300 hover:bg-rose-500/20",
   }[variant];
 
   const sizing = {
-    sm: "px-3 py-1.5 text-xs rounded-lg gap-1.5",
-    md: "px-4 py-2.5 text-sm rounded-xl gap-2",
-    lg: "px-5 py-3 text-sm rounded-xl gap-2",
-    icon: "h-9 w-9 rounded-xl p-0",
+    sm: "px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.1em] gap-1.5 rounded",
+    md: "px-4 py-2.5 text-xs font-mono uppercase tracking-[0.12em] gap-2 rounded",
+    lg: "px-5 py-3 text-xs font-mono uppercase tracking-[0.14em] gap-2 rounded",
+    icon: "h-9 w-9 p-0 rounded",
   }[size];
 
   return (
     <button
       disabled={disabled || loading}
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-45",
+        "inline-flex cursor-pointer items-center justify-center whitespace-nowrap font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-45",
         styles,
         sizing,
         className
@@ -74,26 +75,28 @@ export function Modal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-black/65 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.97 }}
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 360, damping: 32 }}
             className={cn(
-              "relative z-10 w-full rounded-2xl border border-white/10 bg-[#10121a]/95 shadow-2xl backdrop-blur-xl",
+              "brk relative z-10 w-full border border-[var(--line-strong)] bg-[var(--surface)] shadow-2xl",
               maxWidth
             )}
           >
-            <div className="flex items-start justify-between border-b border-white/[0.07] px-6 py-4">
+            <div className="flex items-start justify-between border-b border-[var(--line)] px-6 py-4">
               <div>
-                <h2 className="font-display text-lg font-semibold text-ivory">{title}</h2>
-                {subtitle && <p className="mt-0.5 text-xs text-stone">{subtitle}</p>}
+                <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--fg)]">
+                  {title}
+                </h2>
+                {subtitle && <p className="mt-0.5 text-xs text-[var(--fg-2)]">{subtitle}</p>}
               </div>
               <button
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-stone transition hover:bg-white/[0.08] hover:text-ivory"
+                className="rounded-full border border-[var(--line)] p-1.5 text-[var(--fg-2)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -125,7 +128,7 @@ export function ConfirmModal({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-md">
-      <p className="text-sm text-stone">{description}</p>
+      <p className="text-sm text-[var(--fg-2)]">{description}</p>
       <div className="mt-6 flex justify-end gap-2.5">
         <Button variant="ghost" onClick={onClose} disabled={loading}>
           Cancel
@@ -139,14 +142,7 @@ export function ConfirmModal({
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "animate-pulse rounded-xl bg-gradient-to-r from-white/[0.04] via-white/[0.09] to-white/[0.04]",
-        className
-      )}
-    />
-  );
+  return <div className={cn("animate-pulse bg-[var(--bg-2)]", className)} />;
 }
 
 export function EmptyState({
@@ -161,12 +157,12 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="glass-panel flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-gold/25 bg-gold/10 text-gold">
+    <div className="glass-panel brk flex flex-col items-center justify-center px-6 py-16 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)]">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="font-display text-lg font-semibold text-ivory">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-sm text-stone">{description}</p>
+      <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--fg)]">{title}</h3>
+      <p className="mt-1.5 max-w-sm text-sm text-[var(--fg-2)]">{description}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
   );

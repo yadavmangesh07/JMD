@@ -86,13 +86,13 @@ export default function ClientProjectsPage() {
       />
 
       {!CLOUD_NAME && (
-        <div className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-xs text-amber-200">
+        <div className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-xs text-amber-800 dark:text-amber-200">
           Configure <code className="font-mono">VITE_CLOUDINARY_CLOUD_NAME</code> and{" "}
           <code className="font-mono">VITE_CLOUDINARY_PRESET</code> to enable direct browser uploads.
         </div>
       )}
 
-      <div className="glass-panel flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-end">
+      <div className="glass-panel flex flex-col gap-3 rounded-none p-5 sm:flex-row sm:items-end">
         <div className="flex-1">
           <label className="studio-label">New Project Folder</label>
           <input className="studio-input" placeholder="e.g. Bandra Flagship Store 2026" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
@@ -112,7 +112,7 @@ export default function ClientProjectsPage() {
             <SpotlightCard key={p.id} className="p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <h3 className="font-display text-lg font-semibold text-ivory">{p.title}</h3>
+                  <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ivory">{p.title}</h3>
                   <StatusBadge status={p.status} />
                 </div>
                 <span className="font-mono text-xs text-muted">{formatDate(p.createdAt)}</span>
@@ -120,18 +120,18 @@ export default function ClientProjectsPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {p.documents.map((doc) => (
-                  <div key={doc.fileId} className="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
+                  <div key={doc.fileId} className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--bg)]/80 p-3">
                     <div className="flex min-w-0 items-center gap-3">
                       {doc.type?.startsWith("image/") ? (
                         <img src={doc.url} alt={doc.name} className="h-10 w-10 rounded-lg object-cover" />
                       ) : (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
                           <FileText className="h-5 w-5" />
                         </div>
                       )}
                       <div className="min-w-0">
                         <p className="truncate text-xs font-medium text-ivory">{doc.name}</p>
-                        <a href={doc.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[10px] text-gold hover:underline">
+                        <a href={doc.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[10px] text-[var(--accent)] hover:underline">
                           Open <ExternalLink className="h-2.5 w-2.5" />
                         </a>
                       </div>
@@ -142,7 +142,7 @@ export default function ClientProjectsPage() {
                           navigator.clipboard.writeText(doc.url);
                           toast.success("Link copied");
                         }}
-                        className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-ivory"
+                        className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-ivory"
                       >
                         <Copy className="h-3.5 w-3.5" />
                       </button>
@@ -152,7 +152,7 @@ export default function ClientProjectsPage() {
                           toast.success("Removed");
                           load();
                         }}
-                        className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-300"
+                        className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -161,10 +161,10 @@ export default function ClientProjectsPage() {
                 ))}
               </div>
 
-              <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 bg-white/[0.02] py-4 text-xs font-medium text-stone transition hover:border-gold/45 hover:text-gold-soft">
+              <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--bg)]/60 py-4 text-xs font-medium text-stone transition hover:border-[var(--accent)] hover:text-[var(--accent)]">
                 {uploadingId === p.id ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin text-gold" /> Uploading…
+                    <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" /> Uploading…
                   </>
                 ) : (
                   <>

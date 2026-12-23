@@ -217,7 +217,7 @@ export default function InvoiceListPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                   <th className="px-5 py-3.5">Invoice</th>
                   <th className="px-5 py-3.5">Client</th>
                   <th className="px-5 py-3.5">Issued</th>
@@ -226,13 +226,13 @@ export default function InvoiceListPage() {
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-[var(--line)]">
                 {rows.map((inv) => (
-                  <tr key={inv.id} className="transition hover:bg-white/[0.03]">
+                  <tr key={inv.id} className="transition hover:bg-[var(--bg)]/80">
                     <td className="px-5 py-3.5">
-                      <div className="font-mono text-xs text-gold-soft">{inv.invoiceNo}</div>
+                      <div className="font-mono text-xs text-[var(--accent)]">{inv.invoiceNo}</div>
                       {inv.ewayBillNo && (
-                        <div className="mt-0.5 font-mono text-[10px] text-emerald-300/80">EWB: {inv.ewayBillNo}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-700 dark:text-emerald-300">EWB: {inv.ewayBillNo}</div>
                       )}
                     </td>
                     <td className="px-5 py-3.5">
@@ -244,7 +244,7 @@ export default function InvoiceListPage() {
                     <td className="px-5 py-3.5 text-right">
                       <div className="font-mono font-medium text-ivory tabular">{formatINR(inv.total)}</div>
                       {inv.status === "PARTIAL" && (
-                        <div className="font-mono text-[10px] text-amber-300">Paid {formatINR(inv.amountPaid || 0)}</div>
+                        <div className="font-mono text-[10px] text-amber-700 dark:text-amber-300">Paid {formatINR(inv.amountPaid || 0)}</div>
                       )}
                     </td>
                     <td className="px-5 py-3.5">
@@ -254,14 +254,14 @@ export default function InvoiceListPage() {
                             setPayTarget(inv);
                             setPayAmount(String(inv.amountPaid || inv.total || 0));
                           }}
-                          className="rounded-lg p-1.5 text-stone hover:bg-emerald-500/15 hover:text-emerald-300"
+                          className="rounded-lg p-1.5 text-stone hover:bg-emerald-500/15 hover:text-emerald-700 dark:hover:text-emerald-300"
                           title="Record Payment"
                         >
                           <Wallet className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => setPdfTarget(inv)}
-                          className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-gold"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-[var(--accent)]"
                           title="Preview PDF"
                         >
                           <Eye className="h-4 w-4" />
@@ -273,7 +273,7 @@ export default function InvoiceListPage() {
                             setEmailMsg("");
                             setEmailFiles([]);
                           }}
-                          className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-sky-300"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-sky-700 dark:hover:text-sky-300"
                           title="Send Email"
                         >
                           <Mail className="h-4 w-4" />
@@ -283,7 +283,7 @@ export default function InvoiceListPage() {
                             setEwayTarget(inv);
                             setEwayNo(inv.ewayBillNo || "");
                           }}
-                          className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-ivory"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-ivory"
                           title="E-Way Bill"
                         >
                           <Truck className="h-4 w-4" />
@@ -298,7 +298,7 @@ export default function InvoiceListPage() {
                               toast.error(getApiError(err));
                             }
                           }}
-                          className="rounded-lg p-1.5 text-stone hover:bg-gold/15 hover:text-gold"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--accent)]/15 hover:text-[var(--accent)]"
                           title="Convert to Credit Note"
                         >
                           <ReceiptIndianRupee className="h-4 w-4" />
@@ -313,21 +313,21 @@ export default function InvoiceListPage() {
                               toast.error(getApiError(err));
                             }
                           }}
-                          className="rounded-lg p-1.5 text-stone hover:bg-gold/15 hover:text-gold"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--accent)]/15 hover:text-[var(--accent)]"
                           title="Convert to WCC"
                         >
                           <FileCheck2 className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => navigate(`/invoices/${inv.id}/edit`)}
-                          className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-ivory"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-ivory"
                           title="Edit"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => setDeleteTarget(inv)}
-                          className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-300"
+                          className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300"
                           title="Delete"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -342,7 +342,7 @@ export default function InvoiceListPage() {
 
           {/* Pagination */}
           {pageData && pageData.totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-white/[0.06] px-5 py-3 text-xs text-stone">
+            <div className="flex items-center justify-between border-t border-[var(--line)] px-5 py-3 text-xs text-stone">
               <span>
                 Page {pageData.number + 1} of {pageData.totalPages} · {pageData.totalElements} invoices
               </span>
@@ -436,7 +436,7 @@ export default function InvoiceListPage() {
               type="file"
               multiple
               onChange={(e) => setEmailFiles(Array.from(e.target.files || []))}
-              className="block w-full text-xs text-stone file:mr-3 file:rounded-lg file:border-0 file:bg-gold/15 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-gold-soft"
+              className="block w-full text-xs text-stone file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--accent)]/15 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[var(--accent)]"
             />
           </div>
           <div className="flex justify-end gap-2">

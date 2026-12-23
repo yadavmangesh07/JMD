@@ -11,10 +11,10 @@ export function TaxSummaryCard({
   recipientStateCode: string;
 }) {
   return (
-    <div className="glass-panel rounded-2xl p-6">
+    <div className="glass-panel brk p-6">
       <div className="mb-4 flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Tax Breakdown</span>
-        <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-stone">
+        <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">Tax Breakdown</span>
+        <span className="font-mono-tech border border-[var(--line)] bg-[var(--bg)] px-2.5 py-0.5 text-[10px] text-[var(--fg-2)]">
           {summary.interState ? `IGST (${supplierStateCode} → ${recipientStateCode})` : `CGST + SGST (${supplierStateCode})`}
         </span>
       </div>
@@ -47,10 +47,10 @@ export function TaxSummaryCard({
             <span className="font-mono tabular">{summary.roundOff > 0 ? "+" : ""}{summary.roundOff.toFixed(2)}</span>
           </div>
         )}
-        <div className="my-3 h-px bg-white/10" />
+        <div className="my-3 h-px bg-[var(--line-strong)]" />
         <div className="flex items-baseline justify-between">
-          <span className="font-display text-sm font-semibold uppercase tracking-wider text-ivory">Grand Total</span>
-          <span className="font-mono text-2xl font-semibold text-gold-gradient tabular">{formatINR(summary.grandTotal)}</span>
+          <span className="font-display text-lg font-extrabold uppercase tracking-wider text-[var(--fg)]">Grand Total</span>
+          <span className="font-mono text-2xl font-bold text-[var(--accent)] tabular">{formatINR(summary.grandTotal)}</span>
         </div>
       </div>
     </div>

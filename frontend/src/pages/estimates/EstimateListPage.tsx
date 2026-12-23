@@ -115,7 +115,7 @@ export default function EstimateListPage() {
         <SpotlightCard className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-5 py-3.5">Estimate No</th>
                 <th className="px-5 py-3.5">Client</th>
                 <th className="px-5 py-3.5">Date</th>
@@ -124,10 +124,10 @@ export default function EstimateListPage() {
                 <th className="px-5 py-3.5 text-right">Convert / Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {filtered.map((est) => (
-                <tr key={est.id} className="transition hover:bg-white/[0.03]">
-                  <td className="px-5 py-3.5 font-mono text-xs text-gold-soft">{est.estimateNo}</td>
+                <tr key={est.id} className="transition hover:bg-[var(--bg)]/80">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{est.estimateNo}</td>
                   <td className="px-5 py-3.5">
                     <div className="font-medium text-ivory">{est.clientName}</div>
                     {est.subject && <div className="truncate text-xs text-muted">{est.subject}</div>}
@@ -157,21 +157,21 @@ export default function EstimateListPage() {
                       </Button>
                       <button
                         onClick={() => setPdfTarget(est)}
-                        className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-gold"
+                        className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-[var(--accent)]"
                         title="Preview PDF"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => navigate(`/estimates/${est.id}/edit`)}
-                        className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-ivory"
+                        className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-ivory"
                         title="Edit"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => setDeleteTarget(est)}
-                        className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-300"
+                        className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300"
                         title="Delete"
                       >
                         <Trash2 className="h-4 w-4" />

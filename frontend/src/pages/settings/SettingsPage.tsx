@@ -129,7 +129,7 @@ export default function SettingsPage() {
                 onClick={() => setTab(t.key)}
                 className={cn(
                   "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-medium transition",
-                  tab === t.key ? "border-gold/40 bg-gold/15 text-gold-soft" : "border-white/[0.08] bg-white/[0.03] text-stone hover:text-ivory"
+                  tab === t.key ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]" : "border-[var(--line)] bg-[var(--bg)]/80 text-stone hover:text-ivory"
                 )}
               >
                 <Icon className="h-3.5 w-3.5" /> {t.label}
@@ -237,7 +237,7 @@ export default function SettingsPage() {
               <label className="studio-label">Logo URL (used in header &amp; PDFs)</label>
               <input disabled={!isAdmin} className="studio-input font-mono text-xs" value={profile.logoUrl || ""} onChange={(e) => setProfile({ ...profile, logoUrl: e.target.value })} placeholder="https://res.cloudinary.com/..." />
             </div>
-            <div className="flex h-36 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-4">
+            <div className="flex h-36 items-center justify-center rounded-none border border-dashed border-[var(--line-strong)] bg-[var(--bg)]/60 p-4">
               <img src={profile.logoUrl || "/logo.png"} alt="Logo preview" className="max-h-24 object-contain" />
             </div>
           </div>
@@ -246,7 +246,7 @@ export default function SettingsPage() {
               <label className="studio-label">Authorized Signature URL (rendered on PDFs)</label>
               <input disabled={!isAdmin} className="studio-input font-mono text-xs" value={profile.signatureUrl || ""} onChange={(e) => setProfile({ ...profile, signatureUrl: e.target.value })} placeholder="https://res.cloudinary.com/..." />
             </div>
-            <div className="flex h-36 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-4">
+            <div className="flex h-36 items-center justify-center rounded-none border border-dashed border-[var(--line-strong)] bg-[var(--bg)]/60 p-4">
               {profile.signatureUrl ? (
                 <img src={profile.signatureUrl} alt="Signature preview" className="max-h-20 object-contain" />
               ) : (
@@ -267,7 +267,7 @@ export default function SettingsPage() {
       {tab === "team" && isAdmin && (
         <div className="grid gap-5 lg:grid-cols-12">
           <SpotlightCard className="p-6 lg:col-span-5">
-            <h3 className="mb-4 font-display text-base font-semibold text-ivory">Add Team Member</h3>
+            <h3 className="mb-4 font-display text-xl font-extrabold uppercase tracking-tight text-ivory">Add Team Member</h3>
             <form onSubmit={handleRegister} className="space-y-4">
               <div>
                 <label className="studio-label">Username</label>
@@ -293,24 +293,24 @@ export default function SettingsPage() {
           <SpotlightCard className="overflow-x-auto lg:col-span-7">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                   <th className="px-5 py-3">Username</th>
                   <th className="px-5 py-3">Role</th>
                   <th className="px-5 py-3">Created By</th>
                   <th className="px-5 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-[var(--line)]">
                 {users.map((u) => (
                   <tr key={u.id}>
                     <td className="px-5 py-3 font-medium text-ivory">{u.username}</td>
-                    <td className="px-5 py-3 font-mono text-xs text-gold">{u.role}</td>
+                    <td className="px-5 py-3 font-mono text-xs text-[var(--accent)]">{u.role}</td>
                     <td className="px-5 py-3 text-xs text-stone">{u.createdBy || "SYSTEM"}</td>
                     <td className="px-5 py-3 text-right">
                       {u.username !== user?.username && (
                         <button
                           onClick={() => u.id && requestConfirm({ type: "DELETE_USER", id: u.id, username: u.username })}
-                          className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-300"
+                          className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

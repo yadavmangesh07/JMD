@@ -161,7 +161,7 @@ export default function ChallanFormPage() {
 
       <DocumentLineageBar currentType="CHALLAN" currentNo={form.challanNo} sourceRef={form.sourceRef} convertedTo={form.convertedTo} />
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="grid gap-4 md:grid-cols-4">
           <div>
             <label className="studio-label">Challan No</label>
@@ -206,9 +206,9 @@ export default function ChallanFormPage() {
         </div>
       </div>
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-display text-base font-semibold text-ivory">Consignee Snapshot</h3>
+          <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-ivory">Consignee Snapshot</h3>
           {form.clientId && (
             <Button type="button" variant="ghost" size="sm" onClick={() => applyClient(form.clientId)}>
               <RefreshCw className="h-3.5 w-3.5" /> Refresh from Client
@@ -253,7 +253,7 @@ export default function ChallanFormPage() {
 
       <LineItemsEditor mode="challan" items={form.items} onChange={(items) => setForm({ ...form, items })} />
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <label className="studio-label">Dispatch Notes</label>
         <textarea rows={3} className="studio-input" value={form.notes || ""} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
       </div>

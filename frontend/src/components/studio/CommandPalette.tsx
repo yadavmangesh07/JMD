@@ -25,7 +25,7 @@ const ACTIONS = [
   { group: "Navigate", label: "Credit Notes", path: "/credit-notes", icon: ReceiptIndianRupee },
   { group: "Navigate", label: "Work Completion Certificates", path: "/wcc", icon: FileCheck2 },
   { group: "Navigate", label: "Vendor Purchases", path: "/purchases", icon: ShoppingCart },
-  { group: "Navigate", label: "Project Files Vault", path: "/files", icon: FolderOpen },
+  { group: "Navigate", label: "Project Vault", path: "/files", icon: FolderOpen },
   { group: "Navigate", label: "Studio Settings", path: "/settings", icon: Settings },
   { group: "Create", label: "New Estimate", path: "/estimates/new", icon: Plus },
   { group: "Create", label: "New Delivery Challan", path: "/challans/new", icon: Plus },
@@ -57,29 +57,31 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-black/65 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -12 }}
+            initial={{ opacity: 0, scale: 0.97, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -10 }}
+            exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-gold/25 bg-[#10121b]/95 shadow-2xl"
+            className="brk relative z-10 w-full max-w-xl overflow-hidden border border-[var(--line-strong)] bg-[var(--surface)] shadow-2xl"
           >
-            <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
-              <Search className="h-4 w-4 text-gold" />
+            <div className="flex items-center gap-3 border-b border-[var(--line)] px-4 py-3.5">
+              <Search className="h-4 w-4 text-[var(--accent)]" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to a screen or create a document…"
-                className="w-full bg-transparent text-sm text-ivory placeholder:text-muted outline-none"
+                className="w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-3)] outline-none"
               />
-              <kbd className="rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-stone">ESC</kbd>
+              <kbd className="font-mono-tech border border-[var(--line)] px-1.5 py-0.5 text-[10px] text-[var(--fg-2)]">
+                ESC
+              </kbd>
             </div>
             <div className="max-h-80 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center text-sm text-muted">No matching commands</div>
+                <div className="py-10 text-center text-sm text-[var(--fg-3)]">No matching commands</div>
               ) : (
                 filtered.map((item) => {
                   const Icon = item.icon;
@@ -90,15 +92,17 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                         navigate(item.path);
                         onClose();
                       }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm text-ivory transition hover:bg-gold/10"
+                      className="flex w-full items-center justify-between px-3 py-2.5 text-left text-sm text-[var(--fg)] transition hover:bg-[var(--bg-2)]"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-gold">
+                        <span className="flex h-7 w-7 items-center justify-center border border-[var(--line)] bg-[var(--bg)] text-[var(--accent)]">
                           <Icon className="h-3.5 w-3.5" />
                         </span>
                         {item.label}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-muted">{item.group}</span>
+                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[var(--fg-3)]">
+                        {item.group}
+                      </span>
                     </button>
                   );
                 })

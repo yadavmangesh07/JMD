@@ -152,7 +152,7 @@ export default function CreditNoteFormPage() {
 
       <DocumentLineageBar currentType="CREDIT_NOTE" currentNo={form.creditNoteNo} sourceRef={form.sourceRef} />
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="grid gap-4 md:grid-cols-4">
           <div>
             <label className="studio-label">Credit Note No</label>
@@ -197,9 +197,9 @@ export default function CreditNoteFormPage() {
         </div>
       </div>
 
-      <div className="glass-panel rounded-2xl p-6">
+      <div className="glass-panel rounded-none p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-display text-base font-semibold text-ivory">Client Snapshot</h3>
+          <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-ivory">Client Snapshot</h3>
           {form.clientId && (
             <Button type="button" variant="ghost" size="sm" onClick={() => applyClient(form.clientId)}>
               <RefreshCw className="h-3.5 w-3.5" /> Refresh from Client
@@ -245,7 +245,7 @@ export default function CreditNoteFormPage() {
       <LineItemsEditor items={form.items} onChange={(items) => setForm({ ...form, items })} />
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="glass-panel rounded-2xl p-6 lg:col-span-7">
+        <div className="glass-panel rounded-none p-6 lg:col-span-7">
           <label className="studio-label">Reason for Credit Note</label>
           <textarea rows={4} className="studio-input" value={form.reason || ""} onChange={(e) => setForm({ ...form, reason: e.target.value })} />
         </div>

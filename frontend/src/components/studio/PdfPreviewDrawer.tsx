@@ -29,7 +29,6 @@ export function PdfPreviewDrawer({
     setLoading(true);
     setError(null);
     setUrl(null);
-
     loader()
       .then((b) => {
         if (!active) return;
@@ -43,7 +42,6 @@ export function PdfPreviewDrawer({
       .finally(() => {
         if (active) setLoading(false);
       });
-
     return () => {
       active = false;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
@@ -59,19 +57,21 @@ export function PdfPreviewDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/65 backdrop-blur-sm"
           />
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="relative z-10 flex h-full w-full max-w-3xl flex-col border-l border-white/10 bg-[#0b0d13] shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-3xl flex-col border-l border-[var(--line-strong)] bg-[var(--surface)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">Live PDF Studio</p>
-                <h3 className="font-display text-base font-semibold text-ivory">{title}</h3>
+                <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Live PDF Plate
+                </p>
+                <h3 className="font-display text-xl font-extrabold uppercase text-[var(--fg)]">{title}</h3>
               </div>
               <div className="flex items-center gap-2">
                 {url && (
@@ -86,22 +86,22 @@ export function PdfPreviewDrawer({
                 )}
                 <button
                   onClick={onClose}
-                  className="rounded-xl p-2 text-stone transition hover:bg-white/[0.08] hover:text-ivory"
+                  className="rounded-full border border-[var(--line)] p-2 text-[var(--fg-2)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
-            <div className="flex-1 bg-[#141720] p-3">
+            <div className="flex-1 bg-[var(--bg-2)] p-3">
               {loading && (
-                <div className="flex h-full flex-col items-center justify-center gap-3 text-stone">
-                  <Loader2 className="h-7 w-7 animate-spin text-gold" />
-                  <p className="text-sm">Composing architectural PDF…</p>
+                <div className="flex h-full flex-col items-center justify-center gap-3 text-[var(--fg-2)]">
+                  <Loader2 className="h-7 w-7 animate-spin text-[var(--accent)]" />
+                  <p className="font-mono-tech text-xs uppercase tracking-widest">Rendering PDF…</p>
                 </div>
               )}
-              {error && <div className="flex h-full items-center justify-center text-sm text-rose-300">{error}</div>}
+              {error && <div className="flex h-full items-center justify-center text-sm text-rose-500">{error}</div>}
               {!loading && url && (
-                <iframe title={title} src={url} className="h-full w-full rounded-xl border border-white/10 bg-white" />
+                <iframe title={title} src={url} className="h-full w-full border border-[var(--line)] bg-white" />
               )}
             </div>
           </motion.aside>

@@ -90,28 +90,28 @@ export default function DashboardPage() {
       value: formatINR(stats?.netRevenue || 0, true),
       sub: `Gross ${formatINR(stats?.totalRevenue || 0, true)}`,
       icon: IndianRupee,
-      tone: "text-gold",
+      tone: "text-[var(--accent)]",
     },
     {
       label: "Pending Dues",
       value: formatINR(stats?.pendingAmount || 0, true),
       sub: `Collected ${formatINR(stats?.collectedAmount || 0, true)}`,
       icon: Clock,
-      tone: "text-rose-300",
+      tone: "text-rose-600 dark:text-rose-300",
     },
     {
       label: "Vendor Purchases",
       value: formatINR(stats?.totalPurchases || 0, true),
       sub: `${formatINR(stats?.totalCredits || 0, true)} credit notes`,
       icon: ShoppingBag,
-      tone: "text-sky-300",
+      tone: "text-sky-700 dark:text-sky-300",
     },
     {
       label: "Active Clients",
       value: String(stats?.totalClients || 0),
       sub: `${stats?.totalInvoices || 0} invoices issued`,
       icon: Users,
-      tone: "text-emerald-300",
+      tone: "text-emerald-700 dark:text-emerald-300",
     },
   ];
 
@@ -140,9 +140,9 @@ export default function DashboardPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.04 }}
               onClick={() => navigate(q.to)}
-              className="group glass-panel flex items-center gap-3 rounded-2xl p-3.5 text-left transition hover:border-gold/40 hover:bg-gold/[0.06]"
+              className="group glass-panel flex items-center gap-3 rounded-none p-3.5 text-left transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/[0.07]"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/10 text-gold transition group-hover:scale-105">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/10 text-[var(--accent)] transition group-hover:scale-105">
                 <Icon className="h-4 w-4" />
               </span>
               <span className="min-w-0">
@@ -168,7 +168,7 @@ export default function DashboardPage() {
               <SpotlightCard className="p-6">
                 <div className="flex items-start justify-between">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone">{k.label}</span>
-                  <span className={`rounded-xl border border-white/10 bg-white/[0.04] p-2 ${k.tone}`}>
+                  <span className={`rounded-xl border border-[var(--line)] bg-[var(--bg-2)] p-2 ${k.tone}`}>
                     <Icon className="h-4 w-4" />
                   </span>
                 </div>
@@ -185,15 +185,15 @@ export default function DashboardPage() {
         <SpotlightCard className="p-6 lg:col-span-8">
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <h2 className="font-display text-lg font-semibold text-ivory">Revenue vs Expense</h2>
+              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ivory">Revenue vs Expense</h2>
               <p className="text-xs text-stone">Rolling monthly cashflow across invoices &amp; vendor bills</p>
             </div>
             <div className="flex items-center gap-4 text-[11px] font-mono text-stone">
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-gold" /> Revenue
+                <span className="h-2 w-2 rounded-full bg-[var(--accent)]" /> Revenue
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#647eff]" /> Purchases
+                <span className="h-2 w-2 rounded-full bg-[var(--fg-2)]" /> Purchases
               </span>
             </div>
           </div>
@@ -202,35 +202,37 @@ export default function DashboardPage() {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={stats?.monthlyStats || []} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
                 <defs>
-                  <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#E2B96F" stopOpacity={0.38} />
-                    <stop offset="95%" stopColor="#E2B96F" stopOpacity={0} />
+                  <linearGradient id="redArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#c61019" stopOpacity={0.34} />
+                    <stop offset="95%" stopColor="#c61019" stopOpacity={0} />
                   </linearGradient>
-                  <linearGradient id="indigoArea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#647EFF" stopOpacity={0.28} />
-                    <stop offset="95%" stopColor="#647EFF" stopOpacity={0} />
+                  <linearGradient id="slateArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#52494b" stopOpacity={0.26} />
+                    <stop offset="95%" stopColor="#52494b" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                <XAxis dataKey="month" stroke="#656A78" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--line)" />
+                <XAxis dataKey="month" stroke="var(--fg-3)" tick={{ fontSize: 11, fontFamily: "IBM Plex Mono" }} axisLine={false} tickLine={false} />
                 <YAxis
-                  stroke="#656A78"
-                  tick={{ fontSize: 11 }}
+                  stroke="var(--fg-3)"
+                  tick={{ fontSize: 11, fontFamily: "IBM Plex Mono" }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v) => (v >= 1000 ? `₹${(v / 1000).toFixed(0)}k` : `₹${v}`)}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#10121b",
-                    borderColor: "rgba(226,185,111,0.3)",
-                    borderRadius: 12,
+                    backgroundColor: "var(--plate)",
+                    borderColor: "var(--accent)",
+                    borderRadius: 4,
+                    color: "var(--plate-fg)",
+                    fontFamily: "IBM Plex Mono",
                     fontSize: 12,
                   }}
                   formatter={(v: any) => formatINR(Number(v))}
                 />
-                <Area type="monotone" dataKey="revenue" stroke="#E2B96F" strokeWidth={2.2} fill="url(#goldArea)" />
-                <Area type="monotone" dataKey="expense" stroke="#647EFF" strokeWidth={1.8} fill="url(#indigoArea)" />
+                <Area type="monotone" dataKey="revenue" stroke="var(--accent)" strokeWidth={2.4} fill="url(#redArea)" />
+                <Area type="monotone" dataKey="expense" stroke="var(--fg-2)" strokeWidth={1.8} fill="url(#slateArea)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -238,7 +240,7 @@ export default function DashboardPage() {
 
         <SpotlightCard className="p-6 lg:col-span-4">
           <div className="mb-6">
-            <h2 className="font-display text-lg font-semibold text-ivory">Lifecycle Volume</h2>
+            <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ivory">Lifecycle Volume</h2>
             <p className="text-xs text-stone">Documents across every studio stage</p>
           </div>
           <div className="space-y-4">
@@ -250,12 +252,12 @@ export default function DashboardPage() {
                     <span className="text-stone">{stage.stage}</span>
                     <span className="font-mono font-semibold text-ivory tabular">{stage.count}</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
+                  <div className="h-2 overflow-hidden rounded-full bg-[var(--bg-2)]">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${pct}%` }}
                       transition={{ duration: 0.7, ease: "easeOut" }}
-                      className="h-full rounded-full bg-gold-gradient"
+                      className="h-full bg-[var(--accent-solid)]"
                     />
                   </div>
                 </div>
@@ -267,9 +269,9 @@ export default function DashboardPage() {
 
       {/* Recent Invoices */}
       <SpotlightCard className="overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-4">
           <div>
-            <h2 className="font-display text-lg font-semibold text-ivory">Recent Tax Invoices</h2>
+            <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ivory">Recent Tax Invoices</h2>
             <p className="text-xs text-stone">Click any invoice to inspect its live PDF</p>
           </div>
           <Button variant="ghost" size="sm" onClick={() => navigate("/invoices")}>
@@ -280,7 +282,7 @@ export default function DashboardPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-6 py-3">Invoice</th>
                 <th className="px-6 py-3">Client</th>
                 <th className="px-6 py-3">Issued</th>
@@ -288,7 +290,7 @@ export default function DashboardPage() {
                 <th className="px-6 py-3 text-right">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {(stats?.recentInvoices || []).length === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center text-sm text-muted">
@@ -300,9 +302,9 @@ export default function DashboardPage() {
                   <tr
                     key={inv.id}
                     onClick={() => inv.id && setPdfTarget({ id: inv.id, no: inv.invoiceNo })}
-                    className="cursor-pointer transition hover:bg-white/[0.03]"
+                    className="cursor-pointer transition hover:bg-[var(--bg)]/80"
                   >
-                    <td className="px-6 py-3.5 font-mono text-xs text-gold-soft">{inv.invoiceNo}</td>
+                    <td className="px-6 py-3.5 font-mono text-xs text-[var(--accent)]">{inv.invoiceNo}</td>
                     <td className="px-6 py-3.5 font-medium text-ivory">{inv.clientName || "—"}</td>
                     <td className="px-6 py-3.5 font-mono text-xs text-stone">{formatDate(inv.issuedAt)}</td>
                     <td className="px-6 py-3.5">

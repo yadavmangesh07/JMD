@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, Eye, EyeOff, Lock, ShieldCheck, User } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Eye, EyeOff, Lock, Moon, Sun, User } from "lucide-react";
 import { toast } from "sonner";
 import { authApi } from "@/services/apiServices";
 import { getApiError } from "@/lib/api";
+import { useTheme } from "@/hooks/useTheme";
 import { AmbientBackdrop } from "@/components/studio/AmbientBackdrop";
+import { JmdLogo } from "@/components/studio/JmdLogo";
+import { LaserPlate } from "@/components/studio/LaserPlate";
 import { Button } from "@/components/ui/primitives";
 
 export default function LoginPage() {
@@ -13,6 +16,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPwd, setShowPwd] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as any)?.from?.pathname || "/dashboard";
@@ -23,7 +27,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await authApi.login(username.trim(), password);
-      toast.success("Welcome back to JMD Décor Studio");
+      toast.success("Welcome to JMD Décor Studio");
       navigate(from, { replace: true });
     } catch (err) {
       toast.error(getApiError(err, "Invalid credentials"));
@@ -33,87 +37,127 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen overflow-hidden bg-void text-ivory">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[var(--bg)] text-[var(--fg)] lg:flex-row">
       <AmbientBackdrop />
 
-      {/* Left Architectural Visual Panel */}
-      <div className="relative hidden flex-1 flex-col justify-between overflow-hidden border-r border-white/[0.06] p-12 lg:flex">
-        {/* Rotating Blueprint Geometry */}
-        <div className="pointer-events-none absolute -right-40 top-1/2 h-[640px] w-[640px] -translate-y-1/2 opacity-40">
-          <svg viewBox="0 0 600 600" className="h-full w-full animate-spin-slow">
-            <circle cx="300" cy="300" r="260" fill="none" stroke="rgba(226,185,111,0.22)" strokeWidth="0.7" strokeDasharray="6 10" />
-            <circle cx="300" cy="300" r="195" fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth="0.7" />
-            <polygon points="300,70 500,420 100,420" fill="none" stroke="rgba(226,185,111,0.18)" strokeWidth="0.7" />
-            <rect x="170" y="170" width="260" height="260" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.7" transform="rotate(45 300 300)" />
-          </svg>
-        </div>
+      {/* Outer Blueprint Frame */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed z-[40] hidden sm:block"
+        style={{ top: "var(--frame)", right: "var(--frame)", bottom: "var(--frame)", left: "var(--frame)" }}
+      >
+        <div className="absolute inset-0 border border-[var(--line)]" />
+        <i className="absolute -left-[2px] -top-[2px] h-6 w-6 border-l-[3px] border-t-[3px] border-[var(--fg)]" />
+        <i className="absolute -right-[2px] -top-[2px] h-6 w-6 border-r-[3px] border-t-[3px] border-[var(--fg)]" />
+        <i className="absolute -bottom-[2px] -left-[2px] h-6 w-6 border-b-[3px] border-l-[3px] border-[var(--fg)]" />
+        <i className="absolute -bottom-[2px] -right-[2px] h-6 w-6 border-b-[3px] border-r-[3px] border-[var(--fg)]" />
+      </div>
 
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 p-1.5">
-            <img src="/logo.png" alt="JMD Décor" className="h-full w-full object-contain" />
+      {/* Top Theme Toggle */}
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label="Toggle theme"
+        className="fixed right-6 top-6 z-50 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] shadow-sm transition-all duration-300 hover:rotate-12 hover:border-[var(--accent)]"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          {theme === "dark" ? (
+            <motion.span key="sun" initial={{ opacity: 0, rotate: -45 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 45 }}>
+              <Sun className="h-4 w-4 text-amber-300" />
+            </motion.span>
+          ) : (
+            <motion.span key="moon" initial={{ opacity: 0, rotate: 45 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: -45 }}>
+              <Moon className="h-4 w-4 text-[var(--fg)]" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </button>
+
+      {/* Left Showcase: Neon Sign Cabinet + Interactive LaserPlate */}
+      <div className="relative hidden flex-1 flex-col justify-between p-12 lg:flex xl:p-16">
+        <div className="flex items-center gap-3">
+          <div className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 shadow-sm">
+            <JmdLogo className="h-7 w-auto" decorative />
           </div>
-          <div>
-            <p className="font-display text-base font-bold tracking-wider">JMD DÉCOR</p>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold">Architectural Billing OS</p>
-          </div>
+          <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[var(--fg-2)]">
+            Architectural Billing OS
+          </span>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative z-10 max-w-xl space-y-6"
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="grid max-w-4xl items-center gap-10 xl:grid-cols-12"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-gold-soft">
-            <ShieldCheck className="h-3.5 w-3.5" /> v2 Precision GST Engine
+          <div className="space-y-5 xl:col-span-6">
+            <div className="font-mono-tech flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+              <span className="h-[2px] w-6 bg-[var(--accent)]" />
+              Turnkey Billing Platform
+            </div>
+            <h1 className="font-display text-6xl font-black uppercase leading-[0.9] tracking-tight text-[var(--fg)] xl:text-7xl">
+              We build{" "}
+              <span className="sign-cabinet mt-2">
+                {"BILLING".split("").map((ch, idx) => (
+                  <span key={idx} className="sign-letter" style={{ "--k": idx } as React.CSSProperties}>
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            </h1>
+            <p className="max-w-md text-sm leading-relaxed text-[var(--fg-2)]">
+              Seamless pipeline from Estimate to Delivery Challan, GST Tax Invoice, Credit Note, and Work Completion Certificate — matched to JMD Décor&apos;s design language.
+            </p>
+            <div className="font-mono-tech grid grid-cols-3 gap-3 pt-2 text-[10px] uppercase tracking-[0.12em]">
+              {[
+                ["GST ENGINE", "CGST/SGST · IGST"],
+                ["PIPELINE", "1-Click Convert"],
+                ["PRECISION", "BigDecimal INR"],
+              ].map(([k, v]) => (
+                <div key={k} className="border border-[var(--line)] bg-[var(--surface)] p-3">
+                  <div className="text-[var(--accent)]">{k}</div>
+                  <div className="mt-1 font-sans text-xs font-semibold normal-case tracking-normal text-[var(--fg)]">{v}</div>
+                </div>
+              ))}
+            </div>
           </div>
-          <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-ivory xl:text-6xl">
-            Crafted control for every{" "}
-            <span className="font-serif text-[1.12em] font-normal italic text-gold-gradient">
-              estimate, dispatch &amp; invoice.
-            </span>
-          </h1>
-          <p className="text-base leading-relaxed text-stone">
-            One seamless pipeline from client proposal to delivery challan, tax invoice, credit note, and signed work completion certificate.
-          </p>
-          <div className="grid grid-cols-3 gap-4 pt-4">
-            {[
-              { k: "AUTO GST", v: "CGST/SGST · IGST" },
-              { k: "PIPELINE", v: "1-Click Convert" },
-              { k: "PRECISION", v: "BigDecimal INR" },
-            ].map((item) => (
-              <div key={item.k} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5">
-                <div className="font-mono text-[10px] tracking-[0.18em] text-gold">{item.k}</div>
-                <div className="mt-1 text-xs font-medium text-ivory">{item.v}</div>
-              </div>
-            ))}
+
+          <div className="xl:col-span-6">
+            <LaserPlate />
           </div>
         </motion.div>
 
-        <div className="relative z-10 font-mono text-[11px] text-muted">
-          © {new Date().getFullYear()} JMD DÉCOR · Mumbai, Maharashtra
+        <div className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--fg-3)]">
+          © {new Date().getFullYear()} JMD DÉCOR · Goregaon (W), Mumbai
         </div>
       </div>
 
-      {/* Right Glass Sign-In Form */}
-      <div className="flex w-full items-center justify-center px-6 py-12 lg:w-[500px]">
+      {/* Right Sign-In Card */}
+      <div className="flex w-full items-center justify-center px-6 py-12 lg:w-[460px] lg:border-l lg:border-[var(--line)]">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="glass-panel w-full max-w-md rounded-3xl p-8 sm:p-10"
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="brk glass-panel w-full max-w-sm p-8 sm:p-10"
         >
-          <div className="mb-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Studio Access</p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-ivory">Sign in</h2>
-            <p className="mt-1 text-sm text-stone">Enter your workspace credentials to continue.</p>
+          <div className="mb-8 space-y-2">
+            <div className="mb-4 lg:hidden">
+              <JmdLogo className="h-8 w-auto" decorative />
+            </div>
+            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+              Studio Access
+            </p>
+            <h2 className="font-display text-4xl font-black uppercase leading-none text-[var(--fg)]">
+              Sign In
+            </h2>
+            <p className="text-sm text-[var(--fg-2)]">Enter your credentials to open the workspace.</p>
           </div>
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
               <label className="studio-label">Username</label>
               <div className="relative">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--fg-3)]" />
                 <input
                   className="studio-input pl-10"
                   placeholder="admin"
@@ -127,7 +171,7 @@ export default function LoginPage() {
             <div>
               <label className="studio-label">Password</label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--fg-3)]" />
                 <input
                   type={showPwd ? "text" : "password"}
                   className="studio-input pl-10 pr-10"
@@ -139,14 +183,14 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPwd((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition hover:text-ivory"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--fg-3)] transition hover:text-[var(--accent)]"
                 >
                   {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            <Button type="submit" loading={loading} className="w-full py-3">
+            <Button type="submit" loading={loading} className="w-full py-3.5">
               Enter Studio <ArrowRight className="h-4 w-4" />
             </Button>
           </form>

@@ -86,7 +86,7 @@ export default function CreditNoteListPage() {
         <SpotlightCard className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-5 py-3.5">Credit Note No</th>
                 <th className="px-5 py-3.5">Bill Ref</th>
                 <th className="px-5 py-3.5">Client</th>
@@ -96,10 +96,10 @@ export default function CreditNoteListPage() {
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {filtered.map((cn) => (
-                <tr key={cn.id} className="hover:bg-white/[0.03]">
-                  <td className="px-5 py-3.5 font-mono text-xs text-gold-soft">{cn.creditNoteNo}</td>
+                <tr key={cn.id} className="hover:bg-[var(--bg)]/80">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{cn.creditNoteNo}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{cn.billReferenceNo}</td>
                   <td className="px-5 py-3.5 font-medium text-ivory">{cn.clientName}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{formatDate(cn.creditNoteDate)}</td>
@@ -107,9 +107,9 @@ export default function CreditNoteListPage() {
                   <td className="px-5 py-3.5 text-right font-mono font-medium text-ivory tabular">{formatINR(cn.totalAmount)}</td>
                   <td className="px-5 py-3.5">
                     <div className="flex items-center justify-end gap-1.5">
-                      <button onClick={() => setPdfTarget(cn)} className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-gold"><Eye className="h-4 w-4" /></button>
-                      <button onClick={() => navigate(`/credit-notes/${cn.id}/edit`)} className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-ivory"><Pencil className="h-4 w-4" /></button>
-                      <button onClick={() => setDeleteTarget(cn)} className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
+                      <button onClick={() => setPdfTarget(cn)} className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-[var(--accent)]"><Eye className="h-4 w-4" /></button>
+                      <button onClick={() => navigate(`/credit-notes/${cn.id}/edit`)} className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-ivory"><Pencil className="h-4 w-4" /></button>
+                      <button onClick={() => setDeleteTarget(cn)} className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
                     </div>
                   </td>
                 </tr>

@@ -35,7 +35,7 @@ function ProtectedRoute() {
 function PageFallback() {
   return (
     <div className="flex min-h-[45vh] items-center justify-center">
-      <Loader2 className="h-6 w-6 animate-spin text-gold" />
+      <Loader2 className="h-6 w-6 animate-spin text-[var(--accent)]" />
     </div>
   );
 }
@@ -44,13 +44,15 @@ export default function App() {
   return (
     <BrowserRouter>
       <Toaster
-        theme="dark"
         position="top-right"
         toastOptions={{
           style: {
-            background: "#12141e",
-            border: "1px solid rgba(226,185,111,0.28)",
-            color: "#F5F2EB",
+            background: "var(--plate)",
+            border: "1px solid var(--accent)",
+            color: "var(--plate-fg)",
+            fontFamily: "var(--f-mono)",
+            fontSize: "12px",
+            borderRadius: "4px",
           },
         }}
       />

@@ -140,19 +140,19 @@ export default function ClientsPage() {
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate font-display text-lg font-semibold text-ivory">{c.name}</h3>
-                    <p className="mt-0.5 font-mono text-[11px] text-gold-soft">{c.gstin || "UNREGISTERED"}</p>
+                    <h3 className="truncate font-display text-2xl font-extrabold uppercase tracking-tight text-ivory">{c.name}</h3>
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--accent)]">{c.gstin || "UNREGISTERED"}</p>
                   </div>
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => setEditing(c)}
-                      className="rounded-lg p-1.5 text-stone transition hover:bg-white/10 hover:text-ivory"
+                      className="rounded-lg p-1.5 text-stone transition hover:bg-[var(--bg-2)] hover:text-ivory"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={() => setDeleteTarget(c)}
-                      className="rounded-lg p-1.5 text-stone transition hover:bg-rose-500/15 hover:text-rose-300"
+                      className="rounded-lg p-1.5 text-stone transition hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -182,10 +182,10 @@ export default function ClientsPage() {
 
               <button
                 onClick={() => navigate(`/clients/${c.id}`)}
-                className="mt-5 flex w-full items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-ivory transition hover:border-gold/40 hover:bg-gold/10"
+                className="mt-5 flex w-full items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg)]/80 px-3.5 py-2 text-xs font-medium text-ivory transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
               >
                 Open 360° Profile
-                <ArrowUpRight className="h-3.5 w-3.5 text-gold" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent)]" />
               </button>
             </SpotlightCard>
           ))}

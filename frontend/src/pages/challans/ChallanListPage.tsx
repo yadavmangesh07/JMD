@@ -115,7 +115,7 @@ export default function ChallanListPage() {
         <SpotlightCard className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <tr className="border-b border-[var(--line)] text-[10px] font-mono-tech font-semibold uppercase tracking-[0.16em] text-[var(--fg-3)]">
                 <th className="px-5 py-3.5">Challan No</th>
                 <th className="px-5 py-3.5">Consignee</th>
                 <th className="px-5 py-3.5">Date</th>
@@ -124,10 +124,10 @@ export default function ChallanListPage() {
                 <th className="px-5 py-3.5 text-right">Convert / Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[var(--line)]">
               {filtered.map((ch) => (
-                <tr key={ch.id} className="transition hover:bg-white/[0.03]">
-                  <td className="px-5 py-3.5 font-mono text-xs text-gold-soft">{ch.challanNo}</td>
+                <tr key={ch.id} className="transition hover:bg-[var(--bg)]/80">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{ch.challanNo}</td>
                   <td className="px-5 py-3.5 font-medium text-ivory">{ch.clientName}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{formatDate(ch.challanDate)}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{ch.orderNo || "—"}</td>
@@ -150,13 +150,13 @@ export default function ChallanListPage() {
                       >
                         <FileCheck2 className="h-3 w-3" /> <ArrowRight className="h-2.5 w-2.5" /> WCC
                       </Button>
-                      <button onClick={() => setPdfTarget(ch)} className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-gold">
+                      <button onClick={() => setPdfTarget(ch)} className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-[var(--accent)]">
                         <Eye className="h-4 w-4" />
                       </button>
-                      <button onClick={() => navigate(`/challans/${ch.id}/edit`)} className="rounded-lg p-1.5 text-stone hover:bg-white/10 hover:text-ivory">
+                      <button onClick={() => navigate(`/challans/${ch.id}/edit`)} className="rounded-lg p-1.5 text-stone hover:bg-[var(--bg-2)] hover:text-ivory">
                         <Pencil className="h-4 w-4" />
                       </button>
-                      <button onClick={() => setDeleteTarget(ch)} className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-300">
+                      <button onClick={() => setDeleteTarget(ch)} className="rounded-lg p-1.5 text-stone hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>

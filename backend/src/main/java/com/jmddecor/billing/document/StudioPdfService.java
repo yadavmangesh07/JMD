@@ -39,11 +39,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class StudioPdfService {
 
-    private static final Color OBSIDIAN = new Color(18, 20, 27);
-    private static final Color GOLD = new Color(196, 152, 71);
-    private static final Color SOFT_BG = new Color(246, 245, 242);
-    private static final Color BORDER = new Color(218, 214, 206);
-    private static final Color MUTED = new Color(96, 100, 112);
+    private static final Color OBSIDIAN = new Color(23, 18, 19);
+    private static final Color GOLD = new Color(198, 16, 25);
+    private static final Color SOFT_BG = new Color(243, 240, 240);
+    private static final Color BORDER = new Color(214, 208, 209);
+    private static final Color MUTED = new Color(82, 73, 75);
 
     private static final Font F_DOC_TYPE = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16, OBSIDIAN);
     private static final Font F_BRAND = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 13, OBSIDIAN);

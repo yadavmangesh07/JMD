@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: rgba(255, 255, 255, 0.075);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #060608;
+    color: #f5f2eb;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  input,
+  textarea,
+  select {
+    color-scheme: dark;
+  }
+}
+
+/* Architectural Drafting Grid */
+.studio-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
+}
+
+/* Subtle Film Grain */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+
+/* Obsidian Glass Surface */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(22, 25, 35, 0.78) 0%, rgba(13, 15, 22, 0.84) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: 0 20px 60px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+}
+
+/* Cursor Spotlight Sheen */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(226, 185, 111, 0.12),
+    transparent 45%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Metallic Text Shimmer */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f7e4bc 0%, #e2b96f 48%, #c08c38 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tabular Numbers */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 185, 111, 0.45);
+}
+
+/* Shared Form Input */
+.studio-input {
+  @apply w-full rounded-xl border border-white/[0.09] bg-[#0d0f16]/90 px-3.5 py-2.5 text-sm text-ivory placeholder:text-muted/80 outline-none transition-all duration-200 focus:border-gold/50 focus:bg-[#121520] focus:ring-2 focus:ring-gold/15 disabled:opacity-50;
+}
+
+.studio-label {
+  @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone;
+}

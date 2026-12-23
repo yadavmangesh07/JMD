@@ -126,7 +126,7 @@ export default function ChallanListPage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {filtered.map((ch) => (
-                <tr key={ch.id} className="transition hover:bg-[var(--bg)]/80">
+                <tr key={ch.id} className="transition hover:bg-[var(--bg-2)]">
                   <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{ch.challanNo}</td>
                   <td className="px-5 py-3.5 font-medium text-ivory">{ch.clientName}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{formatDate(ch.challanDate)}</td>

@@ -86,7 +86,7 @@ export function AppShell() {
       {/* Official JMD Logo */}
       <Link to="/dashboard" className="flex h-20 items-center justify-between border-b border-[var(--line)] px-6">
         <JmdLogo className="h-8 w-auto" decorative />
-        <span className="font-mono-tech border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+        <span className="font-mono-tech border border-[var(--accent-line)] bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
           V2
         </span>
       </Link>
@@ -162,7 +162,7 @@ export function AppShell() {
       <DraftingFrame />
 
       {/* Desktop Sidebar */}
-      <aside className="fixed bottom-[var(--frame)] left-[var(--frame)] top-[var(--frame)] z-30 hidden w-60 border-r border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur-xl lg:block">
+      <aside className="fixed bottom-[var(--frame)] left-[var(--frame)] top-[var(--frame)] z-30 hidden w-60 border-r border-[var(--line)] bg-[var(--surface)] backdrop-blur-xl lg:block">
         {SidebarContent}
       </aside>
 

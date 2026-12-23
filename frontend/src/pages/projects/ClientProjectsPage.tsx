@@ -120,12 +120,12 @@ export default function ClientProjectsPage() {
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {p.documents.map((doc) => (
-                  <div key={doc.fileId} className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--bg)]/80 p-3">
+                  <div key={doc.fileId} className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--bg-2)] p-3">
                     <div className="flex min-w-0 items-center gap-3">
                       {doc.type?.startsWith("image/") ? (
                         <img src={doc.url} alt={doc.name} className="h-10 w-10 rounded-lg object-cover" />
                       ) : (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                           <FileText className="h-5 w-5" />
                         </div>
                       )}
@@ -161,7 +161,7 @@ export default function ClientProjectsPage() {
                 ))}
               </div>
 
-              <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--bg)]/60 py-4 text-xs font-medium text-stone transition hover:border-[var(--accent)] hover:text-[var(--accent)]">
+              <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--bg-2)] py-4 text-xs font-medium text-stone transition hover:border-[var(--accent)] hover:text-[var(--accent)]">
                 {uploadingId === p.id ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" /> Uploading…

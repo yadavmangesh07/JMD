@@ -140,9 +140,9 @@ export default function DashboardPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.04 }}
               onClick={() => navigate(q.to)}
-              className="group glass-panel flex items-center gap-3 rounded-none p-3.5 text-left transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/[0.07]"
+              className="group glass-panel flex items-center gap-3 rounded-none p-3.5 text-left transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/10 text-[var(--accent)] transition group-hover:scale-105">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-line)] bg-[var(--accent-soft)] text-[var(--accent)] transition group-hover:scale-105">
                 <Icon className="h-4 w-4" />
               </span>
               <span className="min-w-0">
@@ -302,7 +302,7 @@ export default function DashboardPage() {
                   <tr
                     key={inv.id}
                     onClick={() => inv.id && setPdfTarget({ id: inv.id, no: inv.invoiceNo })}
-                    className="cursor-pointer transition hover:bg-[var(--bg)]/80"
+                    className="cursor-pointer transition hover:bg-[var(--bg-2)]"
                   >
                     <td className="px-6 py-3.5 font-mono text-xs text-[var(--accent)]">{inv.invoiceNo}</td>
                     <td className="px-6 py-3.5 font-medium text-ivory">{inv.clientName || "—"}</td>

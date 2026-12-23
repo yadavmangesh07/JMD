@@ -129,7 +129,7 @@ export default function SettingsPage() {
                 onClick={() => setTab(t.key)}
                 className={cn(
                   "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-medium transition",
-                  tab === t.key ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]" : "border-[var(--line)] bg-[var(--bg)]/80 text-stone hover:text-ivory"
+                  tab === t.key ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-[var(--line)] bg-[var(--bg-2)] text-stone hover:text-ivory"
                 )}
               >
                 <Icon className="h-3.5 w-3.5" /> {t.label}
@@ -237,7 +237,7 @@ export default function SettingsPage() {
               <label className="studio-label">Logo URL (used in header &amp; PDFs)</label>
               <input disabled={!isAdmin} className="studio-input font-mono text-xs" value={profile.logoUrl || ""} onChange={(e) => setProfile({ ...profile, logoUrl: e.target.value })} placeholder="https://res.cloudinary.com/..." />
             </div>
-            <div className="flex h-36 items-center justify-center rounded-none border border-dashed border-[var(--line-strong)] bg-[var(--bg)]/60 p-4">
+            <div className="flex h-36 items-center justify-center rounded-none border border-dashed border-[var(--line-strong)] bg-[var(--bg-2)] p-4">
               <img src={profile.logoUrl || "/logo.png"} alt="Logo preview" className="max-h-24 object-contain" />
             </div>
           </div>
@@ -246,7 +246,7 @@ export default function SettingsPage() {
               <label className="studio-label">Authorized Signature URL (rendered on PDFs)</label>
               <input disabled={!isAdmin} className="studio-input font-mono text-xs" value={profile.signatureUrl || ""} onChange={(e) => setProfile({ ...profile, signatureUrl: e.target.value })} placeholder="https://res.cloudinary.com/..." />
             </div>
-            <div className="flex h-36 items-center justify-center rounded-none border border-dashed border-[var(--line-strong)] bg-[var(--bg)]/60 p-4">
+            <div className="flex h-36 items-center justify-center rounded-none border border-dashed border-[var(--line-strong)] bg-[var(--bg-2)] p-4">
               {profile.signatureUrl ? (
                 <img src={profile.signatureUrl} alt="Signature preview" className="max-h-20 object-contain" />
               ) : (

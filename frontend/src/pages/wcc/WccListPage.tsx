@@ -96,7 +96,7 @@ export default function WccListPage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {filtered.map((w) => (
-                <tr key={w.id} className="hover:bg-[var(--bg)]/80">
+                <tr key={w.id} className="hover:bg-[var(--bg-2)]">
                   <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{w.refNo}</td>
                   <td className="px-5 py-3.5 font-medium text-ivory">{w.storeName}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{w.poNo || "—"}</td>

@@ -46,7 +46,7 @@ export function DocumentLineageBar({
         </>
       )}
 
-      <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[var(--accent)] bg-[var(--accent)]/10 px-2.5 py-1 text-[11px] font-medium text-[var(--accent)]">
+      <span className="font-mono-tech inline-flex items-center gap-1.5 border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent)]">
         <span className="text-[9px] uppercase opacity-75">{currentType.replace("_", " ")}</span>
         {currentNo || "Current"}
       </span>
@@ -59,7 +59,7 @@ export function DocumentLineageBar({
               <Link
                 key={`${c.type}-${c.id}`}
                 to={routeFor(c)}
-                className="font-mono-tech inline-flex items-center gap-1.5 border border-emerald-600/35 bg-emerald-500/12 px-2.5 py-1 text-[11px] text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+                className="font-mono-tech inline-flex items-center gap-1.5 border border-emerald-600/35 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
               >
                 <span className="text-[9px] uppercase opacity-75">{c.type.replace("_", " ")}</span>
                 {c.docNo}

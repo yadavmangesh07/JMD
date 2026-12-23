@@ -110,8 +110,8 @@ export default function ClientProfilePage() {
             className={cn(
               "rounded-xl border px-3.5 py-2 text-xs font-medium transition",
               tab === t.key
-                ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]"
-                : "border-[var(--line)] bg-[var(--bg)]/80 text-stone hover:text-ivory"
+                ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                : "border-[var(--line)] bg-[var(--bg-2)] text-stone hover:text-ivory"
             )}
           >
             {t.label} <span className="ml-1 font-mono opacity-75">{t.count}</span>
@@ -132,7 +132,7 @@ export default function ClientProfilePage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {data.invoices.map((i) => (
-                <tr key={i.id} onClick={() => navigate(`/invoices/${i.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                <tr key={i.id} onClick={() => navigate(`/invoices/${i.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg-2)]">
                   <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{i.invoiceNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(i.issuedAt)}</td>
                   <td className="px-6 py-3"><StatusBadge status={i.status} /></td>
@@ -158,7 +158,7 @@ export default function ClientProfilePage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {data.estimates.map((e) => (
-                <tr key={e.id} onClick={() => navigate(`/estimates/${e.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                <tr key={e.id} onClick={() => navigate(`/estimates/${e.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg-2)]">
                   <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{e.estimateNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(e.estimateDate)}</td>
                   <td className="px-6 py-3"><StatusBadge status={e.status} /></td>
@@ -184,7 +184,7 @@ export default function ClientProfilePage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {data.challans.map((c) => (
-                <tr key={c.id} onClick={() => navigate(`/challans/${c.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                <tr key={c.id} onClick={() => navigate(`/challans/${c.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg-2)]">
                   <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{c.challanNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(c.challanDate)}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{c.orderNo || "—"}</td>
@@ -210,7 +210,7 @@ export default function ClientProfilePage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {data.creditNotes.map((cn) => (
-                <tr key={cn.id} onClick={() => navigate(`/credit-notes/${cn.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                <tr key={cn.id} onClick={() => navigate(`/credit-notes/${cn.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg-2)]">
                   <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{cn.creditNoteNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{cn.billReferenceNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(cn.creditNoteDate)}</td>
@@ -236,7 +236,7 @@ export default function ClientProfilePage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {data.certificates.map((w) => (
-                <tr key={w.id} onClick={() => navigate(`/wcc/${w.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg)]/80">
+                <tr key={w.id} onClick={() => navigate(`/wcc/${w.id}/edit`)} className="cursor-pointer hover:bg-[var(--bg-2)]">
                   <td className="px-6 py-3 font-mono text-xs text-[var(--accent)]">{w.refNo}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{w.poNo || "—"}</td>
                   <td className="px-6 py-3 font-mono text-xs text-stone">{formatDate(w.certificateDate)}</td>

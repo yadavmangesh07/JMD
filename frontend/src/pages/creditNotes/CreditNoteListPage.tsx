@@ -98,7 +98,7 @@ export default function CreditNoteListPage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {filtered.map((cn) => (
-                <tr key={cn.id} className="hover:bg-[var(--bg)]/80">
+                <tr key={cn.id} className="hover:bg-[var(--bg-2)]">
                   <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{cn.creditNoteNo}</td>
                   <td className="px-5 py-3.5 font-mono text-xs text-stone">{cn.billReferenceNo}</td>
                   <td className="px-5 py-3.5 font-medium text-ivory">{cn.clientName}</td>

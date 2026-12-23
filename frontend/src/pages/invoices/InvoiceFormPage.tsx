@@ -344,14 +344,14 @@ export default function InvoiceFormPage() {
                 <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
                   <Paperclip className="h-3.5 w-3.5" /> Attachments ({form.attachments?.length || 0})
                 </span>
-                <label className="cursor-pointer rounded-lg border border-[var(--accent)]/50 bg-[var(--accent)]/10 px-3 py-1.5 text-xs font-medium text-[var(--accent)] hover:bg-[var(--accent)]/18">
+                <label className="cursor-pointer rounded-lg border border-[var(--accent-line)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)]">
                   Upload
                   <input type="file" multiple className="hidden" onChange={(e) => handleUploadAttachments(e.target.files)} />
                 </label>
               </div>
               <div className="space-y-2">
                 {(form.attachments || []).map((a) => (
-                  <div key={a.filename} className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg)]/60 px-3 py-2 text-xs">
+                  <div key={a.filename} className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg-2)] px-3 py-2 text-xs">
                     <span className="truncate text-ivory">{a.originalName}</span>
                     <span className="font-mono text-muted">{formatBytes(a.size)}</span>
                   </div>

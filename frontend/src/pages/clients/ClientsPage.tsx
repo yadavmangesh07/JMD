@@ -182,7 +182,7 @@ export default function ClientsPage() {
 
               <button
                 onClick={() => navigate(`/clients/${c.id}`)}
-                className="mt-5 flex w-full items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg)]/80 px-3.5 py-2 text-xs font-medium text-ivory transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
+                className="mt-5 flex w-full items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg-2)] px-3.5 py-2 text-xs font-medium text-ivory transition hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
               >
                 Open 360° Profile
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent)]" />

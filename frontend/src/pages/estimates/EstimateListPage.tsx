@@ -126,7 +126,7 @@ export default function EstimateListPage() {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {filtered.map((est) => (
-                <tr key={est.id} className="transition hover:bg-[var(--bg)]/80">
+                <tr key={est.id} className="transition hover:bg-[var(--bg-2)]">
                   <td className="px-5 py-3.5 font-mono text-xs text-[var(--accent)]">{est.estimateNo}</td>
                   <td className="px-5 py-3.5">
                     <div className="font-medium text-ivory">{est.clientName}</div>

@@ -228,11 +228,11 @@ export default function InvoiceListPage() {
               </thead>
               <tbody className="divide-y divide-[var(--line)]">
                 {rows.map((inv) => (
-                  <tr key={inv.id} className="transition hover:bg-[var(--bg)]/80">
+                  <tr key={inv.id} className="transition hover:bg-[var(--bg-2)]">
                     <td className="px-5 py-3.5">
                       <div className="font-mono text-xs text-[var(--accent)]">{inv.invoiceNo}</div>
                       {inv.ewayBillNo && (
-                        <div className="mt-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-700 dark:text-emerald-300">EWB: {inv.ewayBillNo}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">EWB: {inv.ewayBillNo}</div>
                       )}
                     </td>
                     <td className="px-5 py-3.5">
@@ -298,7 +298,7 @@ export default function InvoiceListPage() {
                               toast.error(getApiError(err));
                             }
                           }}
-                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--accent)]/15 hover:text-[var(--accent)]"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                           title="Convert to Credit Note"
                         >
                           <ReceiptIndianRupee className="h-4 w-4" />
@@ -313,7 +313,7 @@ export default function InvoiceListPage() {
                               toast.error(getApiError(err));
                             }
                           }}
-                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--accent)]/15 hover:text-[var(--accent)]"
+                          className="rounded-lg p-1.5 text-stone hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                           title="Convert to WCC"
                         >
                           <FileCheck2 className="h-4 w-4" />
@@ -436,7 +436,7 @@ export default function InvoiceListPage() {
               type="file"
               multiple
               onChange={(e) => setEmailFiles(Array.from(e.target.files || []))}
-              className="block w-full text-xs text-stone file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--accent)]/15 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[var(--accent)]"
+              className="block w-full text-xs text-stone file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[var(--accent)]"
             />
           </div>
           <div className="flex justify-end gap-2">

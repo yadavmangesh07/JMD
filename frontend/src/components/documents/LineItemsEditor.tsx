@@ -52,7 +52,7 @@ export function LineItemsEditor({
           return (
             <div
               key={idx}
-              className="border border-[var(--line)] bg-[var(--bg)]/50 p-3.5 transition hover:border-[var(--line-strong)]"
+              className="border border-[var(--line)] bg-[var(--bg-2)] p-3.5 transition hover:border-[var(--line-strong)]"
             >
               <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
                 <div className={mode === "challan" ? "md:col-span-5" : "md:col-span-4"}>

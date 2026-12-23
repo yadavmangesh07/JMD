@@ -56,9 +56,9 @@ export default function FilesPage() {
             <SpotlightCard
               key={c.id}
               onClick={() => navigate(`/files/${c.id}`)}
-              className="group flex cursor-pointer flex-col items-center p-6 text-center transition hover:border-[var(--accent)]/60"
+              className="group flex cursor-pointer flex-col items-center p-6 text-center transition hover:border-[var(--accent-line)]"
             >
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-none border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] transition group-hover:scale-105">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-none border border-[var(--accent-line)] bg-[var(--accent-soft)] text-[var(--accent)] transition group-hover:scale-105">
                 <Folder className="h-6 w-6" />
               </div>
               <p className="w-full truncate font-display text-sm font-semibold text-ivory">{c.name}</p>

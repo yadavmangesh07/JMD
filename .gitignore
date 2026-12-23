@@ -1,0 +1,25 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+target/
+*.jar
+*.war
+*.class
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Uploads & runtime logs
+uploads/
+logs/
+*.log
+
+# OS & editors
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.swp
